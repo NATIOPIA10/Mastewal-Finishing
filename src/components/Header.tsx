@@ -4,6 +4,7 @@ import { useScrollProgress } from './Motion3D';
 
 interface HeaderProps {
   onQuoteClick: () => void;
+  revealed?: boolean;
 }
 
 const NAV_LINKS = [
@@ -14,7 +15,7 @@ const NAV_LINKS = [
   { href: '#clients', label: 'Clients' },
 ] as const;
 
-export function Header({ onQuoteClick }: HeaderProps) {
+export function Header({ onQuoteClick, revealed = true }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState('#top');
@@ -66,7 +67,11 @@ export function Header({ onQuoteClick }: HeaderProps) {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
+        className={`fixed top-0 inset-x-0 z-40 transition-[background-color,border-color,box-shadow,opacity,transform] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          revealed
+            ? 'opacity-100 translate-y-0 delay-[900ms]'
+            : 'opacity-0 -translate-y-4 delay-0'
+        } ${
           scrolled || mobileOpen
             ? 'bg-[#181512]/92 sm:bg-[#181512]/88 backdrop-blur-xl border-b border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.28)]'
             : 'bg-gradient-to-b from-[#181512]/80 sm:from-[#181512]/70 to-transparent border-b border-transparent'

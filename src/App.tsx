@@ -10,6 +10,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 
 export default function App() {
+  const [introRevealed, setIntroRevealed] = useState(false);
   const [selectedServices, setSelectedServices] = useState<string[]>([
     'gypsum',
     'painting',
@@ -33,10 +34,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#181512] text-[#F6F2EC] flex flex-col">
-      <IntroSplash />
-      <Header onQuoteClick={scrollToQuote} />
+      <IntroSplash onRevealStart={() => setIntroRevealed(true)} />
+      <Header onQuoteClick={scrollToQuote} revealed={introRevealed} />
       <main className="flex-1">
-        <Hero onQuoteClick={scrollToQuote} />
+        <Hero onQuoteClick={scrollToQuote} revealed={introRevealed} />
         <ServicesSection
           selectedServices={selectedServices}
           onToggleServiceAndJump={handleToggleServiceAndJump}
