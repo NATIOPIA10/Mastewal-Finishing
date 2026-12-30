@@ -101,85 +101,109 @@
   animation: railSlideIn 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes splashLogoInOut {
-  /* 0.0s – 0.7s: Dark screen */
-  0%,
-  23.3% {
+@keyframes splashLogoReveal {
+  /* 0% – 26%: Smooth entrance settling into clear center */
+  0% {
     opacity: 0;
-    transform: translate3d(0, 0, 0) scale(1.38);
-    filter: contrast(1) saturate(1) brightness(0.95) drop-shadow(0 0 0 rgba(226, 193, 148, 0));
+    transform: translate3d(0, 12px, 0) scale(0.88);
   }
-  /* 0.7s – 1.2s: Zoom-out intro into center */
-  40% {
+  26% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-    filter: contrast(1.02) saturate(1.02) brightness(1) drop-shadow(0 12px 26px rgba(226, 193, 148, 0.14));
   }
-  /* 1.2s – 1.6s: Zoom-in & become bold */
-  53.3% {
+  /* 26% – 42%: Bold zoom-in to large commanding scale */
+  42% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1.13);
-    filter: contrast(1.18) saturate(1.22) brightness(1.09) drop-shadow(0 0 28px rgba(226, 193, 148, 0.34)) drop-shadow(0 16px 40px rgba(0, 0, 0, 0.55));
+    transform: translate3d(0, 0, 0) scale(1.22);
   }
-  /* 1.6s – 2.6s: Hold bold logo for 1 full second */
-  86.7% {
+  /* 42% – 78%: Hold large bold logo with subtle living drift */
+  78% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1.13);
-    filter: contrast(1.18) saturate(1.22) brightness(1.09) drop-shadow(0 0 28px rgba(226, 193, 148, 0.34)) drop-shadow(0 16px 40px rgba(0, 0, 0, 0.55));
+    transform: translate3d(0, -3px, 0) scale(1.25);
   }
-  /* 2.6s – 3.0s: Smooth exit reveal */
+  /* 78% – 100%: Clean upward release as hero reveals */
   100% {
     opacity: 0;
-    transform: translate3d(0, 0, 0) scale(1.18);
-    filter: contrast(1.12) saturate(1.12) brightness(1.04) drop-shadow(0 0 18px rgba(226, 193, 148, 0.18));
+    transform: translate3d(0, -14px, 0) scale(1.28);
+  }
+}
+
+@keyframes splashLogoBold {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  42%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes splashSheenSweep {
+  0%,
+  36% {
+    opacity: 0;
+    transform: translate3d(-115%, 0, 0);
+  }
+  44% {
+    opacity: 0.78;
+  }
+  68% {
+    opacity: 0.68;
+  }
+  76%,
+  100% {
+    opacity: 0;
+    transform: translate3d(115%, 0, 0);
   }
 }
 
 @keyframes splashLineInOut {
   0%,
-  26% {
+  16% {
     opacity: 0;
     transform: scaleX(0);
   }
   42% {
-    opacity: 0.7;
-    transform: scaleX(0.75);
+    opacity: 0.95;
+    transform: scaleX(1);
   }
-  53.3%,
-  86.7% {
-    opacity: 1;
+  78% {
+    opacity: 0.9;
     transform: scaleX(1);
   }
   100% {
     opacity: 0;
-    transform: scaleX(0.8);
+    transform: scaleX(0.5);
   }
 }
 
 @keyframes splashGlowInOut {
-  0%,
-  24% {
+  0% {
     opacity: 0;
-    transform: scale(0.85);
+    transform: scale(0.84);
   }
-  42% {
+  26% {
     opacity: 0.55;
-    transform: scale(1);
+    transform: scale(0.98);
   }
-  53.3%,
-  86.7% {
+  42%,
+  78% {
     opacity: 1;
-    transform: scale(1.15);
+    transform: scale(1.24);
   }
   100% {
     opacity: 0;
-    transform: scale(1.2);
+    transform: scale(1.32);
   }
 }
 
 @keyframes splashOverlayOut {
   0%,
-  86.7% {
+  78% {
     opacity: 1;
   }
   100% {
@@ -188,19 +212,44 @@
 }
 
 .animate-splash-logo {
-  animation: splashLogoInOut 3000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: splashLogoReveal 2000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-splash-bold {
+  animation: splashLogoBold 2000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-splash-sheen {
+  animation: splashSheenSweep 2000ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
 .animate-splash-line {
-  animation: splashLineInOut 3000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: splashLineInOut 2000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-splash-glow {
-  animation: splashGlowInOut 3000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: splashGlowInOut 2000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-splash-overlay {
-  animation: splashOverlayOut 3000ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: splashOverlayOut 2000ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.splash-logo-bold-filter {
+  filter: contrast(1.24) saturate(1.28) brightness(1.08)
+    drop-shadow(0 0 28px rgba(226, 193, 148, 0.42))
+    drop-shadow(0 18px 42px rgba(0, 0, 0, 0.55));
+}
+
+.splash-logo-mask {
+  -webkit-mask-image: url('/assets/aistudio/mastewal_logo_branded.png');
+  mask-image: url('/assets/aistudio/mastewal_logo_branded.png');
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 
 .perspective-scene {
