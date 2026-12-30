@@ -1,0 +1,6 @@
+{
+  "name": "Mastewal Finishing",
+  "description": "Home finishing company in Ethiopia turning unfinished houses, apartments, and condominiums into move-in ready homes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
